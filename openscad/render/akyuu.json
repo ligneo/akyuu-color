@@ -1,0 +1,18 @@
+{
+    "name": "Akyuu",
+    "index": 2000,
+    "show-in-gui": true,
+    "colors": {
+        "background": "#1b1726",
+        "axes-color": "#8f86a8",
+        "opencsg-face-front": "#c9b8f0",
+        "opencsg-face-back": "#f4b73a",
+        "cgal-face-front": "#c9b8f0",
+        "cgal-face-back": "#f4b73a",
+        "cgal-face-2d": "#bdb2d5",
+        "cgal-edge-front": "#c9b8f0",
+        "cgal-edge-back": "#c9b8f0",
+        "cgal-edge-2d": "#f08090",
+        "crosshair": "#f4b73a"
+    }
+}

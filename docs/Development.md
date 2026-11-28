@@ -28,3 +28,17 @@ python3 tools/preview.py
 ```
 
 The preview uses the generated Qt 6 palette and writes `images/akyuu.png`.
+
+## Regenerating the OpenSCAD schemes
+
+The OpenSCAD schemes use the terminal and editor colors as well as the desktop
+roles, so they are generated from the Akyuu desktop palette JSON rather than
+from `Akyuu.colors`:
+
+```sh
+python3 tools/export-openscad.py path/to/desktop-palette.json
+```
+
+The script writes `openscad/editor/akyuu.json` and `openscad/render/akyuu.json`.
+It needs only Python 3. The schemes were checked with OpenSCAD 2021.01.
+
