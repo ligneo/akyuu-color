@@ -1,0 +1,36 @@
+{
+    "name": "Akyuu",
+    "index": 2000,
+    "paper": "#1b1726",
+    "text": "#e4def0",
+    "caret": {
+        "width": 2,
+        "foreground": "#c9b8f0",
+        "line-background": "#241f33"
+    },
+    "colors": {
+        "keyword1": "#cfb4f2",
+        "keyword2": "#86b6fd",
+        "keyword3": "#9bc9ce",
+        "comment": "#8f86a8",
+        "commentline": "#8f86a8",
+        "commentdoc": "#8f86a8",
+        "commentdockeyword": "#f4b73a",
+        "number": "#ffd078",
+        "string": "#90d597",
+        "operator": "#bdb2d5",
+        "whitespace-foreground": "#3c3354",
+        "selection-foreground": "#ffffff",
+        "selection-background": "#7a5cc4",
+        "margin-background": "#15121f",
+        "margin-foreground": "#5e5578",
+        "matched-brace-background": "#443769",
+        "matched-brace-foreground": "#ece8f5",
+        "unmatched-brace-background": "#552634",
+        "unmatched-brace-foreground": "#ffd9df",
+        "error-marker": "#f08090",
+        "error-indicator": "#80f08090",
+        "error-indicator-outline": "#00f08090",
+        "edge": "#4e4266"
+    }
+}

@@ -1,7 +1,8 @@
 # Akyuu colors
 
 A dark purple color scheme with lavender accents and amber highlights.
-Includes a KDE color scheme and palettes for qt5ct and qt6ct.
+Includes a KDE color scheme, palettes for qt5ct and qt6ct, and OpenSCAD
+editor and 3D view schemes.
 
 ## Palette
 

@@ -74,3 +74,18 @@ Remove only the files you installed. Reopen applications to refresh their styles
 
 References: [KDE color schemes](https://docs.kde.org/stable_kf6/en/plasma-workspace/kcontrol/colors/),
 [Qt platform-theme option](https://doc.qt.io/qt-6/qguiapplication.html#supported-command-line-options).
+
+## OpenSCAD
+
+OpenSCAD keeps its editor and 3D view colors in its own schemes; the Qt palette
+does not change them. Copy both files to the user configuration directory:
+
+```sh
+install -Dm644 openscad/editor/akyuu.json "${XDG_CONFIG_HOME:-$HOME/.config}/OpenSCAD/color-schemes/editor/akyuu.json"
+install -Dm644 openscad/render/akyuu.json "${XDG_CONFIG_HOME:-$HOME/.config}/OpenSCAD/color-schemes/render/akyuu.json"
+```
+
+Restart OpenSCAD, open **Edit → Preferences**, and select **Akyuu** under
+**3D View** and as the **Editor** syntax highlighting. The window itself follows
+the Qt palette from qt5ct.
+

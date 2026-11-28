@@ -39,3 +39,15 @@ their sandbox. Applications with independent theme engines need their own themes
 
 If reporting a problem, include the application, Qt version, platform theme,
 widget style and a screenshot. Remove personal information from the image.
+
+## OpenSCAD keeps a white editor or yellow model
+
+Check that Akyuu is listed by `openscad --help` under `--colorscheme`; if it is
+missing, the files are not in the configuration directory. OpenSCAD writes its
+settings on exit, so select the schemes in Preferences rather than editing
+`OpenSCAD.conf` while it is running.
+
+The Flatpak build reads its configuration from
+`~/.var/app/org.openscad.OpenSCAD/config/OpenSCAD/` instead, and does not see
+the host qt5ct palette.
+
