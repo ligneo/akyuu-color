@@ -3,7 +3,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Install the Akyuu Thunderbird stylesheets and build the theme package.
 #
-# Usage: tools/install-thunderbird.sh [PROFILE_DIR]
+# Usage: tools/install-thunderbird.sh [--icons] [PROFILE_DIR]
+#
+# --icons also installs the optional Material Symbols icon set (thunderbird/icons.css).
 #
 # Without PROFILE_DIR the default profile is read from installs.ini or
 # profiles.ini in the usual native, Flatpak and Snap locations.
@@ -35,6 +37,12 @@ find_profile() {
     return 1
 }
 
+icons=0
+if [ "${1:-}" = "--icons" ]; then
+    icons=1
+    shift
+fi
+
 profile=${1:-}
 if [ -z "$profile" ]; then
     profile=$(find_profile) || {
@@ -53,6 +61,14 @@ for f in userChrome.css userContent.css; do
     fi
     cp "$src/$f" "$profile/chrome/$f"
 done
+
+if [ "$icons" = 1 ]; then
+    cp "$src/icons.css" "$profile/chrome/akyuu-icons.css"
+    { echo '@import url("akyuu-icons.css");'; cat "$src/userChrome.css"; } > "$profile/chrome/userChrome.css"
+    echo "Installed Material icons"
+else
+    rm -f "$profile/chrome/akyuu-icons.css"
+fi
 
 pref='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'
 if ! grep -qF 'toolkit.legacyUserProfileCustomizations.stylesheets' "$profile/user.js" 2>/dev/null; then

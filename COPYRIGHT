@@ -4,3 +4,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 This project is distributed under GPL version 3 or, at your option, any
 later version. The full license is in LICENSE.
+
+thunderbird/icons.css embeds glyphs from Material Symbols by Google,
+licensed under the Apache License 2.0:
+https://github.com/google/material-design-icons

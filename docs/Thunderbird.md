@@ -39,6 +39,31 @@ Then:
    profile (Help > Troubleshooting Information > Profile Folder).
 3. Zip `thunderbird/theme/manifest.json` into a `.xpi` and install it as above.
 
+## Material icons (optional)
+
+```sh
+tools/install-thunderbird.sh --icons
+```
+
+`thunderbird/icons.css` replaces about 150 of Thunderbird's icons with Material
+Symbols Rounded glyphs in Akyuu colours: lavender for general icons and a hue of
+their own for folder types (sent green, spam red, folders amber). Icons without a
+Material counterpart, such as calendar attendee states, keep Thunderbird's artwork.
+Running the installer again without `--icons` removes the icon set.
+
+The colours are baked into each glyph because Thunderbird's `context-fill` does not
+apply to icons supplied by a user stylesheet. Filled (primary) buttons get a dark copy
+of their icons so they stay visible.
+
+Regenerate it against the installed Thunderbird, since the icon list changes between
+versions:
+
+```sh
+python3 tools/export-thunderbird-icons.py PALETTE_JSON /path/to/thunderbird/omni.ja
+```
+
+The glyphs come from the `@material-symbols/svg-400` npm package (Apache-2.0).
+
 ## What it does not change
 
 - Colours that an email sets on its own HTML, such as coloured tables or banners,
