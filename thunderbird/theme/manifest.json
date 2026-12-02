@@ -1,0 +1,54 @@
+{
+  "manifest_version": 2,
+  "name": "Akyuu",
+  "version": "1.0.0",
+  "description": "Akyuu purple palette for Thunderbird.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "akyuu-theme@cenky.dev",
+      "strict_min_version": "128.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#100e16",
+      "frame_inactive": "#100e16",
+      "tab_background_text": "#c9b8f0",
+      "tab_selected": "#262036",
+      "tab_text": "#ece8f5",
+      "tab_line": "#c9b8f0",
+      "tab_loading": "#f4b73a",
+      "toolbar": "#262036",
+      "toolbar_text": "#ece8f5",
+      "toolbar_top_separator": "#4e4266",
+      "toolbar_bottom_separator": "#4e4266",
+      "toolbar_vertical_separator": "#4e4266",
+      "button_background_hover": "#302844",
+      "button_background_active": "#332750",
+      "icons": "#c9b8f0",
+      "icons_attention": "#f4b73a",
+      "toolbar_field": "#1b1726",
+      "toolbar_field_text": "#ece8f5",
+      "toolbar_field_border": "#4e4266",
+      "toolbar_field_focus": "#1b1726",
+      "toolbar_field_text_focus": "#ece8f5",
+      "toolbar_field_border_focus": "#c9b8f0",
+      "toolbar_field_highlight": "#7a5cc4",
+      "toolbar_field_highlight_text": "#ffffff",
+      "sidebar": "#1b1726",
+      "sidebar_text": "#ece8f5",
+      "sidebar_border": "#4e4266",
+      "sidebar_highlight": "#332750",
+      "sidebar_highlight_text": "#ece8f5",
+      "popup": "#302844",
+      "popup_text": "#ece8f5",
+      "popup_border": "#4e4266",
+      "popup_highlight": "#332750",
+      "popup_highlight_text": "#ece8f5"
+    },
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    }
+  }
+}
