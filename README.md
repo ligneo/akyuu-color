@@ -1,7 +1,7 @@
 # Akyuu colors
 
 A dark purple color scheme with lavender accents and amber highlights.
-Includes a KDE color scheme and palettes for qt5ct and qt6ct.
+Includes a KDE color scheme, palettes for qt5ct and qt6ct, and a Thunderbird theme.
 
 ## Palette
 
@@ -24,9 +24,16 @@ install -Dm644 Akyuu.colors "${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/
 Select **Akyuu** in Plasma's Colors settings or in the application's color-scheme
 menu. For Qt applications outside Plasma, follow the [Qt 5/6 guide](docs/Installation.md).
 
+## Thunderbird
+
+Run `tools/install-thunderbird.sh`, install `dist/akyuu-thunderbird.xpi` from
+Add-ons and Themes, then quit and restart Thunderbird. See the
+[Thunderbird guide](docs/Thunderbird.md).
+
 ## Documentation
 
 - [Installation](docs/Installation.md)
+- [Thunderbird](docs/Thunderbird.md)
 - [Troubleshooting](docs/Troubleshooting.md)
 - [Regenerating the Qt palettes](docs/Development.md)
 
