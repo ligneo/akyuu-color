@@ -1,0 +1,7 @@
+{
+  "name": "Akyuu",
+  "base": "dark-ansi",
+  "overrides": {
+    "selectionBg": "#443769"
+  }
+}
