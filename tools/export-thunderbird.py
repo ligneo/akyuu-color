@@ -122,11 +122,13 @@ def block(d):
         "--tree-view-bg": d["surface"],
         "--tree-card-background": d["surfaceContainerLow"],
         "--tree-card-border": d["outlineVariant"],
+        "--tree-pane-background": d["surface"],
         # Window chrome
         "--spaces-bg-color": d["surface"],
         "--tabs-toolbar-background-color": "transparent",
     }
     return ":root {\n" + "".join(f"  {k}: {val} !important;\n" for k, val in v.items()) + "}\n"
+
 
 
 USERCHROME = """\
@@ -223,21 +225,49 @@ USERCONTENT = """\
                url-prefix("about:addons"), url-prefix("chrome://messenger/") {{
 {tokens}}}
 
+/* Message body. Follows the sun/moon switch in the message header, which is the
+   mail.dark-reader.enabled pref; Thunderbird's own messageBody.css uses the same query. */
 @-moz-document url-prefix("imap:"), url-prefix("mailbox:"), url-prefix("imap-message:"),
                url-prefix("mailbox-message:"), url-prefix("news:"), url-prefix("about:blank") {{
-  html, body {{
-    background-color: {background} !important;
-    color: {onSurface} !important;
+  @media (prefers-color-scheme: dark) and -moz-pref("mail.dark-reader.enabled") {{
+    html, body {{
+      background-color: {background} !important;
+      color: {onSurface} !important;
+    }}
+    a:link {{ color: {primary} !important; }}
+    a:visited {{ color: {onSurfaceVariant} !important; }}
+    blockquote[type="cite"] {{
+      border-color: {outlineVariant} !important;
+      color: {onSurfaceVariant} !important;
+    }}
+    pre, .moz-text-plain, .moz-text-flowed {{ color: {onSurface} !important; }}
   }}
-  a:link {{ color: {primary} !important; }}
-  a:visited {{ color: {onSurfaceVariant} !important; }}
-  blockquote[type="cite"] {{
-    border-color: {outlineVariant} !important;
-    color: {onSurfaceVariant} !important;
+  @media not -moz-pref("mail.dark-reader.enabled") {{
+    html, body {{
+      background-color: {light_bg} !important;
+      color: {light_text} !important;
+    }}
+    a:link {{ color: {light_accent} !important; }}
+    a:visited {{ color: {light_accent_hover} !important; }}
+    blockquote[type="cite"] {{
+      border-color: {light_line} !important;
+      color: {light_muted} !important;
+    }}
+    pre, .moz-text-plain, .moz-text-flowed {{ color: {light_text} !important; }}
   }}
-  pre, .moz-text-plain, .moz-text-flowed {{ color: {onSurface} !important; }}
 }}
 """
+
+# Akyuu light. The desktop palette has no light mode yet; these are the light Akyuu
+# values already in use by the Todo app (the Todo app's themes.json, "akyuu"."light").
+LIGHT = {
+    "light_bg": "#fbfaff",
+    "light_text": "#2a2340",
+    "light_muted": "#7d7396",
+    "light_accent": "#7a5cc4",
+    "light_accent_hover": "#5e43a8",
+    "light_line": "#d9d0ea",
+}
 
 
 d = palette["dark"]
@@ -257,5 +287,5 @@ manifest = {
 (out_dir / "theme").mkdir(parents=True, exist_ok=True)
 (out_dir / "theme" / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 (out_dir / "userChrome.css").write_text(USERCHROME.format(tokens=block(d), **d), encoding="utf-8")
-(out_dir / "userContent.css").write_text(USERCONTENT.format(tokens=block(d), **d), encoding="utf-8")
+(out_dir / "userContent.css").write_text(USERCONTENT.format(tokens=block(d), **d, **LIGHT), encoding="utf-8")
 print(out_dir)
