@@ -14,6 +14,12 @@ Includes a KDE color scheme, palettes for qt5ct and qt6ct, OpenSCAD editor and
 
 The Qt preview uses Qt Widgets with Fusion.
 
+## Editors and terminals
+
+Neovim (with a lualine theme), Claude Code, Ghostty, Kitty, Alacritty and a
+TextMate theme for bat and Sublime Text. Each is a single file to copy; see
+[Editors and terminals](docs/Editors-and-terminals.md).
+
 ## Install
 
 Copy the KDE scheme to your user color-scheme directory:
@@ -37,6 +43,7 @@ Add-ons and Themes, then quit and restart Thunderbird. See the
 - [Thunderbird](docs/Thunderbird.md)
 - [Troubleshooting](docs/Troubleshooting.md)
 - [Regenerating the Qt palettes](docs/Development.md)
+- [Editors and terminals](docs/Editors-and-terminals.md)
 
 ## License
 
