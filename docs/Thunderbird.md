@@ -64,6 +64,12 @@ python3 tools/export-thunderbird-icons.py PALETTE_JSON /path/to/thunderbird/omni
 
 The glyphs come from the `@material-symbols/svg-400` npm package (Apache-2.0).
 
+## Message dark mode switch
+
+The sun/moon switch in the message header (`mail.dark-reader.enabled`) is followed:
+with it on, messages use the Akyuu dark background; with it off, a light Akyuu
+background (`#fbfaff`, text `#2a2340`, links `#7a5cc4`).
+
 ## What it does not change
 
 - Colours that an email sets on its own HTML, such as coloured tables or banners,
